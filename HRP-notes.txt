@@ -1,0 +1,53 @@
+* RUN all commands in vsc terminal
+2. Database Setup with GCP Buckets
+	create an account on GCP
+	Buckets -> Create -> name it -> 
+	remove check mark of 
+	'Enforce public access prevention on this bucket' ->
+	Upload csv file of dataset -> Rename dataset to 
+	'Hotel_Rservations.csv'
+
+3. Project Setup:
+	To run 'setup.py', run :
+		pip install -e .
+	
+4. Datat Ingestion with GCP
+	Install Google Cloud CLI
+	run:
+		gcloud --version
+	Go to GCP account:
+		navigation menu -> IAM & Admin -> Service Accounts -> Create new Service Account
+		-> in the role select 'Storage Admin' -> add another role ->
+		'Storage Object Viewer' -> continue -> go to Buckets -> in ... menu of your bucket ->
+		edit access -> Add Principal -> select your Principal ->
+		select the same roles as previous section (Storage Admin & Storage Object Viewer)
+		-> go to IAM & Admin / Service Accounts -> In ... menu of your Service Account ->
+		 Manage Keys -> Add KEY -> JSON
+
+	run :
+		set GOOGLE_APPLICATION_CREDENTIALS=SERVICE ACCOUNT KEY JSON PATH
+
+	set bucket name in 'config.yaml'
+
+5. Jupyter Noetebook Testing
+	install Jupyter extension in VSC
+
+	run: (for checking multicollinearity)
+        pip install statsmodels
+	
+	run: (for handle imbalance learning)
+	    pip install imbalanced-learn
+
+	run: (for model selection)
+	    pip install xgboost lightgbm
+
+6. Data Processing
+	run:
+		pip install imbalanced-learn
+
+7. Model Training and Experiment Tracking using Mlflow
+
+	
+	
+
+
