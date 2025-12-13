@@ -117,6 +117,69 @@
 
 	paste pipline script in jenkins file in script section
 
+	push code to github
+
+	In Jenkins > click on pipeline name > Build Now
+
+10.3. Dockerization of Project
+
+10.4. Create a venv in your Jenkins
+	push project to github
+
+	In Jenkins > click on pipeline name > Build Now
+
+10.5. Build Docker Image of your project -> Push to GCR (Google Cloud Registry)
+	run:
+		cd custom_jenkins/
+
+	Install Google Cloud CLI in Jenkins container:
+		docker exec -u root -it jenkins-dind bash
+		apt-get update
+		apt-get install -y curl apt-trasnport-https ca-certificates gnupg
+		curl https://packages.cloud.google.com/apt/doc/apt-key add -
+		echo "deb https://packages.cloud.google.com/apt cloud-sdk main" | tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+		apt-get update && apt-get install -y google-cloud-sdk
+		gcloud --version
+
+	Docker grant to Jenkins user:
+		groupadd 'docker'
+		usermod -aG docker jenkins
+		usermod -aG root jenkins
+		exit
+
+	restart container:
+		docker restart jenkins-dind
+
+	In Jenkins > dashboard > Manage Jenkins > credentials > 
+	Stores scoped to Jenkins (global) > add credentials > kind : secret file
+	> upload service key JSON file > ID: gcp-key > Description: gcp-key > create
+
+	In GCP > APIs & Services > Library > search: Google Container Registry >
+	enable > Artifact Registry API > enable > Cloud resource Manager API > enable
+
+	In GCP > IAM & Admin > edit your service account > add role: Owner > save
+
+	In GCP > click on project name > copy ID > paste it in `GCP_PROJECT` in Jenkinsfile
+
+	push project to github
+
+	In Jenkins > click on pipeline name > Build Now
+
+	In GCP > search GCR > open Container Registry > images > gcr.io > there will be your docker image
+
+10.6. Extract image from GCR & push to google cloud run
+	push project to github
+
+	In Jenkins > click on pipeline name > Build Now
+
+	In GCP > search cloud run > open the project > click on url
+
+
+	
+
+
+
+
 
 
 
