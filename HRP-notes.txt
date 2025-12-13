@@ -46,6 +46,92 @@
 		pip install imbalanced-learn
 
 7. Model Training and Experiment Tracking using Mlflow
+	In order to check login in Mlflow, run:
+		mlflow ui -> then redirent to the given link
+
+8. Training Pipeline and Data & Code Versioning
+	create new repository on github 
+
+9. User APP Building using Flask and ChatGPT
+	run the app by:
+		python application.py
+
+10. CI-CD Deployment using Jenkins and Google Cloud Run
+
+10.1. Setup Jenkins Container
+	run:
+		cd custom_jenkins/
+		docker login
+		docker build -t jenkins-dind .
+		docker images
+
+		docker run -d --name jenkins-dind ^
+		--privileged ^
+		-p 8080:8080 -p 50000:50000 ^
+		-v //var/run/docker.sock:/var/run/docker.sock ^
+		-v jenkins_home:/var/jenkins_home ^
+		jenkins-dind
+
+		docker ps
+	
+	run the following command and copy the password and paste it in 
+	localhost:8080/
+		docker logs jenkins-dind
+	then install suggested plugins
+	create first admin User
+	donot change jenkins URL
+	start using jenkins
+
+	install a number of dependencies in jenkins container
+		docker exec -u root -it jenkins-dind bash
+		apt update -y
+		apt install -y python3
+		python3 --version
+		ln -s /usr/bin/python3 /usr/bin/python
+		python --version
+		apt install -y python3-pip
+		apt install -y python3-venv
+		exit
+	
+	restart docker container:
+		docker restart jenkins-dind
+
+10.2. Github Integration
+
+	in github > settings > developer settings > tokens (classic) 
+	> generate new token (classic) > Note : jenkins-github-token
+	> permissions: repo, admin:repo-hook > generate token 
+	> copy personal access token
+
+	in jenkins dashboard > manage jenkins > credentials > global 
+	> add credentials > username: github account name, password: paste access token,
+	ID: github-token, Description: github-token
+
+	In Jenkins > New item > name item > Pipeline > in pipeline section >
+	Definition: Pipeline script from SCM > SCM: github > set repo url >
+	select credentials > set branch to 'main' > apply > save
+
+	In Jenkins > Pipeline syntax > Sample Step: checkout > set repo url >
+	select credentials > set branch to 'main' > generate pipeline script >
+	copy pipeline script
+
+	paste pipline script in jenkins file in script section
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	
 	
