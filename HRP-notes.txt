@@ -11,7 +11,7 @@
 	To run 'setup.py', run :
 		pip install -e .
 	
-4. Datat Ingestion with GCP
+4. Data Ingestion with GCP
 	Install Google Cloud CLI
 	run:
 		gcloud --version
