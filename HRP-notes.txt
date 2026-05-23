@@ -30,7 +30,6 @@
 	set bucket name in 'config.yaml'
 
 5. Jupyter Noetebook Testing
-	install Jupyter extension in VSC
 
 	run: (for checking multicollinearity)
         pip install statsmodels
@@ -42,8 +41,6 @@
 	    pip install xgboost lightgbm
 
 6. Data Processing
-	run:
-		pip install imbalanced-learn
 
 7. Model Training and Experiment Tracking using Mlflow
 	In order to check login in Mlflow, run:
