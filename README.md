@@ -23,7 +23,6 @@ A complete end-to-end machine learning project for hotel reservation prediction 
   - [10. CI/CD Deployment](#10-cicd-deployment)
 - [Usage](#usage)
 - [Contributing](#contributing)
-- [License](#license)
 
 ---
 
@@ -93,7 +92,7 @@ Clone the repository:
 ```bash
 git clone <repository-url>
 cd hotel-reservation-project
-
+```
 ---
 
 ### 2. Database Setup with GCP Buckets
@@ -626,14 +625,90 @@ Contributions are welcome! Please follow these steps:
 ---
 
 
-## Contact
-
-For questions or support, please contact:
-
-- **Name**: [Ali Ravangard]
-- **Email**: [alirvngrd@gmail.com]
-- **GitHub**: [https://github.com/ali-ravangard]
+Here is the complete continuation of the README from where it left off:
 
 ---
 
-**Happy Coding! 🚀**
+## License
+
+This project is licensed under the **MIT License**.
+
+MIT License
+
+Copyright (c) 2026 Hotel Reservation Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+---
+
+## Environment Variables
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `GOOGLE_APPLICATION_CREDENTIALS` | Path to GCP service account JSON key | `C:\Users\Name\key.json` |
+| `GCP_PROJECT` | Your GCP project ID (set in `Jenkinsfile`) | `my-gcp-project-123` |
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+**`gcloud` command not found**
+- Ensure Google Cloud CLI is installed and added to your system PATH
+- Restart VS Code terminal after installation
+
+**GCP authentication error**
+- Verify `GOOGLE_APPLICATION_CREDENTIALS` points to the correct JSON key file
+- Ensure the service account has `Storage Admin` and `Storage Object Viewer` roles
+
+**Jenkins container not starting**
+- Run `docker ps -a` to check the container status
+- Run `docker logs jenkins-dind` to inspect error messages
+
+**MLflow UI not opening**
+- Ensure you are in the project root directory before running `mlflow ui`
+- Check that port `5000` is not already in use
+
+**Docker image push to GCR fails**
+- Verify that `Google Container Registry`, `Artifact Registry API`, and `Cloud Resource Manager API` are enabled
+- Ensure the service account has the `Owner` role in GCP IAM
+
+**Flask app not accessible**
+- Confirm `python application.py` ran without errors
+- Check that the correct port is open and not blocked by firewall
+
+---
+
+## Acknowledgments
+
+- [Google Cloud Platform](https://cloud.google.com/) for cloud infrastructure and container registry
+- [MLflow](https://mlflow.org/) for experiment tracking and model management
+- [XGBoost](https://xgboost.readthedocs.io/) and [LightGBM](https://lightgbm.readthedocs.io/) for gradient boosting implementations
+- [imbalanced-learn](https://imbalanced-learn.org/) for handling class imbalance
+- [statsmodels](https://www.statsmodels.org/) for statistical analysis and multicollinearity checks
+- [Flask](https://flask.palletsprojects.com/) for the lightweight web framework
+- [Jenkins](https://www.jenkins.io/) for CI/CD automation
+- [Docker](https://www.docker.com/) for containerization
+
+---
+
+> **Note:** This project was developed and tested with all commands executed in the **VS Code integrated terminal**. It is recommended to use VS Code for the best development experience.
+
+---
